@@ -3,7 +3,7 @@ from uuid import UUID
 
 import jwt
 from fastapi import HTTPException
-from jwt import ExpiredSignatureError, InvalidTokenError
+from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
 
 from backend.core.config import get_settings
 
