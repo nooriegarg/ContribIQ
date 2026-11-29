@@ -1,3 +1,10 @@
+## [1.4.2](https://github.com/nooriegarg/ContribIQ/compare/v1.4.1...v1.4.2) (2026-11-29)
+
+
+### Bug Fixes
+
+* **security:** upgrade PyJWT to 2.15.0 to fix critical CVE-2022-29217 (asymmetric-PEM detection bypass) ([#223](https://github.com/nooriegarg/ContribIQ/issues/223)) ([9250189](https://github.com/nooriegarg/ContribIQ/commit/925018937ceed5b049ec274af6be307762d8a542))
+
 ## [1.1.4](https://github.com/nooriegarg/ContribIQ/compare/v1.1.3...v1.1.4) (2026-11-26)
 
 
