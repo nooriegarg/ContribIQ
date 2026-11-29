@@ -3020,6 +3020,9 @@ starlette==1.10.0 \
     # via
     #   fastapi
     #   sse-starlette
+stevedore==5.10.0 \
+    --hash=sha256:47c48dc09e75933106c1bba0a7690eef3b5acecdb807df6d47cc40b2532fa927
+    # via bandit
 taskiq==0.13.0 \
     --hash=sha256:7d56609a6c5a20b0c9da67e9f310ec9640266f620b8f81880bccd5f16913e687 \
     --hash=sha256:b51e1961d8919bc897caa6f5484ac08d812341413a20a3704b69c597c4c154d2
