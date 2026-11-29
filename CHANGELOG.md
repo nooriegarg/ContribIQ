@@ -1,3 +1,10 @@
+## [1.4.3](https://github.com/nooriegarg/ContribIQ/compare/v1.4.2...v1.4.3) (2026-11-29)
+
+
+### Bug Fixes
+
+* resolve OpenSSF Scorecard CVEs, SAST gap, and security-policy contact ([#222](https://github.com/nooriegarg/ContribIQ/issues/222)) ([1aad4ee](https://github.com/nooriegarg/ContribIQ/commit/1aad4ee8c848a16ea2b353101e32dea091f2a23f))
+
 ## [1.1.4](https://github.com/nooriegarg/ContribIQ/compare/v1.1.3...v1.1.4) (2026-11-26)
 
 
