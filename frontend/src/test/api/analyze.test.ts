@@ -190,6 +190,7 @@ describe('analyze API', () => {
     })
   })
 
+
   describe('subscribeToProgress', () => {
     const mockFetch = vi.fn()
 
