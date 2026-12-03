@@ -24,7 +24,7 @@ bcrypt==4.0.1
 PyJWT[crypto]==2.15.1
 
 # HTTP client + GitHub API
-httpx==0.28.1
+httpx==0.29.0
 gidgethub==6.0.0
 
 # Task queue (async-native, Apache 2.0)
