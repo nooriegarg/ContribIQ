@@ -17,6 +17,14 @@ _DIMS = 384
 
 _embedder: TextEmbedding | None = None
 
+# Fixed namespace so chunk ids are stable across runs.
+_CHUNK_NS = uuid.UUID("6f1d3c0e-5a7b-4c2e-9d41-2b8e7a9c5f10")
+
+
+def chunk_id(repo_id: uuid.UUID, file_path: str, chunk_index: int) -> uuid.UUID:
+    """Deterministic id for a chunk, so re-embedding hits the primary key."""
+    return uuid.uuid5(_CHUNK_NS, f"{repo_id}:{file_path}:{chunk_index}")
+
 
 def _get_embedder() -> TextEmbedding:
     global _embedder
@@ -50,18 +58,21 @@ async def embed_files(
                 __import__('pgvector.asyncpg', fromlist=['register_vector']).register_vector
             )
         )
+        # Each file is embedded as a single chunk, so its index is always 0.
+        chunk_index = 0
         for path, content, vector in zip(paths, contents, vectors):
             await session.execute(
                 text(
                     "INSERT INTO code_chunks (id, repo_id, file_path, chunk_index, content, embedding) "
                     "VALUES (:id, :repo_id, :file_path, :chunk_index, :content, :embedding) "
-                    "ON CONFLICT DO NOTHING"
+                    "ON CONFLICT (id) DO UPDATE SET "
+                    "content = EXCLUDED.content, embedding = EXCLUDED.embedding"
                 ),
                 {
-                    "id": str(uuid.uuid4()),
+                    "id": str(chunk_id(repo_id, path, chunk_index)),
                     "repo_id": str(repo_id),
                     "file_path": path,
-                    "chunk_index": 0,
+                    "chunk_index": chunk_index,
                     "content": content,
                     "embedding": vector,
                 },
